@@ -1,0 +1,79 @@
+---
+import "../styles/global.css";
+
+interface Props {
+	title?: string;
+	description?: string;
+	image?: string;
+	canonicalURL?: string;
+}
+
+const {
+	title = "Modèle de Site Vitrine | Agence.Dev",
+	description = "Un template de site vitrine haut de gamme, rapide, et optimisé pour le SEO.",
+	image = "/images/default-og.png",
+	canonicalURL = Astro.url.href,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="fr" class="scroll-smooth">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="generator" content={Astro.generator} />
+
+		<!-- Primary Meta Tags -->
+		<title>{title}</title>
+		<meta name="title" content={title} />
+		<meta name="description" content={description} />
+
+		<!-- Canonical URL -->
+		<link rel="canonical" href={canonicalURL} />
+
+		<!-- Open Graph / Facebook -->
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content={canonicalURL} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:image" content={new URL(image, Astro.url)} />
+
+		<!-- Twitter -->
+		<meta property="twitter:card" content="summary_large_image" />
+		<meta property="twitter:url" content={canonicalURL} />
+		<meta property="twitter:title" content={title} />
+		<meta property="twitter:description" content={description} />
+		<meta property="twitter:image" content={new URL(image, Astro.url)} />
+	</head>
+	<body class="bg-white text-slate-800 font-sans min-h-screen flex flex-col antialiased selection:bg-blue-600/30 selection:text-blue-900">
+		<slot />
+		
+		<!-- Fixed Floating Call Button (Always Visible) -->
+		<div class="fixed bottom-6 right-6 z-50">
+			<a
+				href="tel:0472000000"
+				class="flex items-center gap-3 bg-slate-950/95 backdrop-blur-md border border-white/10 px-5 py-3.5 rounded-full shadow-2xl hover:scale-105 active:scale-95 transition-all duration-300 group"
+				aria-label="Appeler le serrurier d'urgence"
+			>
+				<!-- Pulsating Green Online Indicator -->
+				<span class="relative flex h-2.5 w-2.5">
+					<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+					<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+				</span>
+				
+				<!-- Label & Number -->
+				<span class="text-[10px] font-semibold text-slate-300 uppercase tracking-wider hidden sm:inline">Urgence 24/7</span>
+				<span class="text-sm font-extrabold text-white tracking-tight">04 72 00 00 00</span>
+				
+				<!-- Icon Container -->
+				<div class="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center group-hover:bg-blue-500 transition-colors duration-300">
+					<svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+					</svg>
+				</div>
+			</a>
+		</div>
+	</body>
+</html>

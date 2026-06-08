@@ -1,0 +1,80 @@
+---
+---
+<header class="absolute top-0 left-0 w-full z-50 py-4 lg:py-6 bg-gradient-to-b from-blue-950/80 to-transparent">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="flex items-center justify-between">
+      <!-- Logo -->
+      <a href="/" class="flex items-center gap-2 text-2xl font-bold tracking-tight text-white z-50">
+        <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center shadow-lg shadow-blue-600/30">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" /></svg>
+        </div>
+        <span>Serrurier<span class="text-blue-400">Lyon</span></span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-10">
+        <a href="#" class="text-sm font-semibold text-white hover:text-blue-400 transition-colors duration-300">Accueil</a>
+        <a href="#apropos" class="text-sm font-semibold text-gray-200 hover:text-white transition-colors duration-300">À propos</a>
+        <a href="#services" class="text-sm font-semibold text-gray-200 hover:text-white transition-colors duration-300">Services</a>
+        <a href="#blog" class="text-sm font-semibold text-gray-200 hover:text-white transition-colors duration-300">Blog</a>
+        <a href="#contact" class="text-sm font-semibold text-gray-200 hover:text-white transition-colors duration-300">Contact</a>
+      </nav>
+
+      <!-- CTA & Mobile Toggle -->
+      <div class="flex items-center gap-4">
+        <a href="tel:+33478123456" class="hidden lg:flex items-center gap-3 bg-white text-blue-900 px-6 py-2.5 rounded-full font-bold text-sm hover:bg-blue-50 transition-all duration-300 shadow-xl">
+          <div class="w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 text-blue-600" viewBox="0 0 20 20" fill="currentColor"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" /></svg>
+          </div>
+          04 78 12 34 56
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" class="lg:hidden text-white focus:outline-none z-50 p-2" aria-label="Toggle menu">
+          <svg id="menu-icon" xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Menu Dropdown -->
+  <div id="mobile-menu" class="fixed inset-0 bg-[#0B1426] z-40 transform translate-x-full transition-transform duration-300 ease-in-out lg:hidden flex flex-col justify-center px-8">
+    <nav class="flex flex-col gap-8 text-center">
+      <a href="#" class="text-2xl font-bold text-white mobile-link">Accueil</a>
+      <a href="#apropos" class="text-2xl font-bold text-gray-300 hover:text-white mobile-link">À propos</a>
+      <a href="#services" class="text-2xl font-bold text-gray-300 hover:text-white mobile-link">Services</a>
+      <a href="#blog" class="text-2xl font-bold text-gray-300 hover:text-white mobile-link">Blog</a>
+      <a href="#contact" class="text-2xl font-bold text-gray-300 hover:text-white mobile-link">Contact</a>
+      <a href="tel:+33478123456" class="mt-8 inline-flex items-center justify-center gap-2 bg-blue-600 text-white px-8 py-4 rounded-full font-bold text-lg w-full">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 20 20" fill="currentColor"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" /></svg>
+        04 78 12 34 56
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  const icon = document.getElementById('menu-icon');
+  const links = document.querySelectorAll('.mobile-link');
+  let isOpen = false;
+
+  const toggleMenu = () => {
+    isOpen = !isOpen;
+    if (isOpen) {
+      menu?.classList.remove('translate-x-full');
+      icon?.setAttribute('d', 'M6 18L18 6M6 6l12 12');
+      document.body.style.overflow = 'hidden';
+    } else {
+      menu?.classList.add('translate-x-full');
+      icon?.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+      document.body.style.overflow = '';
+    }
+  };
+
+  btn?.addEventListener('click', toggleMenu);
+  links.forEach(link => link.addEventListener('click', () => {
+    if (isOpen) toggleMenu();
+  }));
+</script>
